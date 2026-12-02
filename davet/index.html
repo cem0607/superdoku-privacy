@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Superdoku daveti</title>
+</head>
+<body style="margin:0;padding:40px 20px;background:#1b1530;color:#fff;font-family:sans-serif;text-align:center">
+<h1>Superdoku</h1>
+<p>Bir arkadaşın seni yarışmaya davet etti!</p>
+<p><a id="open" href="#" style="display:block;background:#f5b400;color:#222;font-weight:bold;text-decoration:none;padding:14px;border-radius:14px;margin:10px auto;max-width:320px">Oyunu aç</a></p>
+<p><a id="store" href="#" style="display:block;background:#3a3160;color:#fff;font-weight:bold;text-decoration:none;padding:14px;border-radius:14px;margin:10px auto;max-width:320px">Google Play'den indir</a></p>
+<script>
+var PKG = "com.goldleafstudio.superdoku";
+var id = (new URLSearchParams(location.search).get("i") || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 64);
+var store = "https://play.google.com/store/apps/details?id=" + PKG + "&referrer=" + encodeURIComponent("invite=" + id);
+var intent = "intent://invite?i=" + id + "#Intent;scheme=superdoku;package=" + PKG + ";S.browser_fallback_url=" + encodeURIComponent(store) + ";end";
+document.getElementById("store").href = store;
+var android = /android/i.test(navigator.userAgent);
+document.getElementById("open").href = android ? intent : store;
+if (android && id) setTimeout(function () { location.href = intent; }, 400);
+</script>
+</body>
+</html>
